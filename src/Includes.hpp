@@ -2,7 +2,7 @@
 
 using namespace geode::prelude;
 
-#include <cvolton.level-id-api/include/EditorIDs.hpp>
+#include "EditorIDs.hpp"
 #include <gdr/gdr.hpp>
 
 struct Replay : gdr::Replay<Replay, gdr::Input<>> {};
