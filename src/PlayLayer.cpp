@@ -22,7 +22,7 @@ void ProPlayLayer::startGuitarHero(bool resume) {
         }
     }
 
-    auto path = Mod::get()->getSavedValue<std::filesystem::path>(getIDString(m_level));
+    auto path = utf8ToPath(Mod::get()->getSavedValue<std::string>(getIDString(m_level)));
 
     if (!std::filesystem::exists(path)) {
         return;
