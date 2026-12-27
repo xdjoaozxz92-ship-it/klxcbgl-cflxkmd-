@@ -114,8 +114,8 @@ bool GamerPopup::init() {
     bg->addChild(m_nameLbl);
 
     if (Mod::get()->hasSavedValue(getIDString(m_level))) {
-        auto path = std::filesystem::path(Mod::get()->getSavedValue<std::string>(getIDString(m_level)));
-        m_nameLbl->setString(string::pathToString(path.filename()).c_str());
+        auto path = utf8ToPath(Mod::get()->getSavedValue<std::string>(getIDString(m_level)));
+        m_nameLbl->setString(pathToUtf8(path.filename()).c_str());
         m_nameLbl->limitLabelWidth(126, 0.43f, 0.f);
     }
 
@@ -130,9 +130,9 @@ bool GamerPopup::init() {
             if (result.isOk()) {
                 if (auto opt = result.unwrap()) {
                     auto path = opt.value();
-                    Mod::get()->setSavedValue(getIDString(m_level), path);
+                    Mod::get()->setSavedValue(getIDString(m_level), pathToUtf8(path));
                     this->updateButton();
-                    m_nameLbl->setString(string::pathToString(path.filename()).c_str());
+                    m_nameLbl->setString(pathToUtf8(path.filename()).c_str());
                     m_nameLbl->limitLabelWidth(126, 0.43f, 0.f);
 
                     if (auto pl = static_cast<ProPlayLayer*>(PlayLayer::get())) {
